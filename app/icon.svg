@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
+  <defs>
+    <linearGradient id="aiGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3B82F6" />
+      <stop offset="100%" stop-color="#8B5CF6" />
+    </linearGradient>
+  </defs>
+  
+  <rect width="32" height="32" rx="8" fill="url(#aiGradient)" />
+  
+  <path d="M10 12h12v10H10z" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M13 12V9a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v3" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/>
+  
+  <path d="M22 10g" /> <path d="M23 6t1 2t2 1t-2 1t-1 2t-1-2t-2-1t2-1z" fill="#10B981" />
+  <path d="M24 7b" /> 
+  <g transform="translate(19, 6)">
+    <path d="M3 0 L3.8 1.8 L5.6 2 L4.2 3.2 L4.7 5 L3 4 L1.3 5 L1.8 3.2 L0.4 2 L2.2 1.8 Z" fill="#FBBF24" />
+  </g>
+</svg>
