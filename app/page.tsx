@@ -55,9 +55,7 @@ export default function Home() {
           <h1 className="text-3xl font-bold text-slate-900">
             AI Hiring Intelligence System
           </h1>
-          <p className="text-slate-500 mt-2">
-            AI-powered hiring analysis · LangGraph
-          </p>
+          <p className="text-slate-500 mt-2">AI-powered hiring analysis</p>
         </header>
 
         <div className="grid lg:grid-cols-2 gap-8">
