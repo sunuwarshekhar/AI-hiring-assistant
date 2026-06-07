@@ -8,7 +8,7 @@ Built with Next.js and a LangGraph workflow that parses both documents, scores t
 
 - Next.js 15, React, TypeScript, Tailwind
 - LangGraph for the analysis pipeline
-- Groq (Llama 3.1 8B), Gemini, or Ollama locally
+- Groq (Llama 3.3 70B), Gemini, or Ollama locally
 - Zod for validating LLM output
 
 ## Run locally
@@ -23,8 +23,10 @@ Add a Groq API key from [console.groq.com/keys](https://console.groq.com/keys):
 ```env
 LLM_PROVIDER=groq
 GROQ_API_KEY=your_key_here
-GROQ_MODEL=llama-3.1-8b-instant
+GROQ_MODEL=llama-3.3-70b-versatile
 ```
+
+For faster responses on the free tier (lower quality), use `GROQ_MODEL=llama-3.1-8b-instant` instead.
 
 Then:
 
@@ -67,7 +69,7 @@ The graph lives in `lib/agents/graph.ts`. Individual steps call shared tools und
 
 ## Deploy
 
-Works on Vercel. Set `LLM_PROVIDER=groq`, `GROQ_API_KEY`, and `GROQ_MODEL=llama-3.1-8b-instant` in project environment variables.
+Works on Vercel. Set `LLM_PROVIDER=groq`, `GROQ_API_KEY`, and `GROQ_MODEL=llama-3.3-70b-versatile` in project environment variables.
 
 ## Project layout
 
