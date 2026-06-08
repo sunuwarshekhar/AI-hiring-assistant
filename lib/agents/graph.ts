@@ -1,3 +1,4 @@
+import { toUserFacingMessage } from "@/lib/llm/rateLimit";
 import { Annotation, END, START, StateGraph } from "@langchain/langgraph";
 import type { AgentState, AnalysisResult } from "@/types/ai";
 import { getLLM } from "@/lib/llm/model";
@@ -90,7 +91,10 @@ function buildAnalysisResult(
   if (!finalState.resume || !finalState.job || !finalState.score || !finalState.report) {
     const uniqueErrors = [...new Set(finalState.errors)];
     throw new Error(
-      `Agent workflow incomplete: ${uniqueErrors[0] ?? "missing output"}`
+      toUserFacingMessage(
+        uniqueErrors[0],
+        "Analysis could not be completed. Please try again."
+      )
     );
   }
 

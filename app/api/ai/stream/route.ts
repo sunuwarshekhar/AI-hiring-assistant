@@ -1,3 +1,4 @@
+import { toUserFacingMessage } from "@/lib/llm/rateLimit";
 import { NextRequest } from "next/server";
 import { z } from "zod";
 import "@/app/api/tools/parse-resume";
@@ -52,7 +53,7 @@ export async function POST(req: NextRequest) {
         }
         controller.close();
       } catch (error) {
-        const message = error instanceof Error ? error.message : "Analysis failed";
+        const message = toUserFacingMessage(error, "Analysis failed");
         send("error", { message });
         controller.close();
       }

@@ -1,5 +1,6 @@
 "use client";
 
+import { toUserFacingMessage } from "@/lib/llm/rateLimit";
 import { useState } from "react";
 import ResumeUploader from "@/components/ResumeUploader";
 import JobInput from "@/components/JobInput";
@@ -42,7 +43,7 @@ export default function Home() {
         },
       });
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Unknown error");
+      setError(toUserFacingMessage(err, "Something went wrong. Please try again."));
     } finally {
       setLoading(false);
     }

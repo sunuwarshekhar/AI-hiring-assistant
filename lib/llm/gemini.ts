@@ -1,3 +1,8 @@
+import {
+  isRateLimitError,
+  RATE_LIMIT_USER_MESSAGE,
+} from "@/lib/llm/rateLimit";
+
 const GEMINI_API_KEY = process.env.GEMINI_API_KEY ?? "";
 const DEFAULT_MODEL = process.env.GEMINI_MODEL ?? "gemini-2.0-flash";
 const GEMINI_BASE_URL = "https://generativelanguage.googleapis.com/v1beta";
@@ -66,16 +71,6 @@ function toGeminiPayload(messages: GeminiMessage[], options: GeminiChatOptions) 
   };
 }
 
-function isRateLimitError(status: number, message: string): boolean {
-  if (status === 429) return true;
-  const lower = message.toLowerCase();
-  return (
-    lower.includes("rate limit") ||
-    lower.includes("resource exhausted") ||
-    lower.includes("quota")
-  );
-}
-
 function retryDelayMs(status: number, attempt: number, retryAfterHeader: string | null): number {
   if (retryAfterHeader) {
     const seconds = Number(retryAfterHeader);
@@ -138,9 +133,7 @@ async function geminiFetch(
     }
 
     if (isRateLimitError(res.status, message)) {
-      throw new Error(
-        "Gemini rate limit reached. Wait 1–2 minutes and try again."
-      );
+      throw new Error(RATE_LIMIT_USER_MESSAGE);
     }
 
     if (res.status === 404) {
@@ -152,7 +145,7 @@ async function geminiFetch(
     throw new Error(`Gemini request failed (${res.status}): ${message}`);
   }
 
-  throw new Error("Gemini request failed after retries");
+  throw new Error("Something went wrong during analysis. Please try again.");
 }
 
 export async function geminiChat(

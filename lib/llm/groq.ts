@@ -1,3 +1,8 @@
+import {
+  isRateLimitError,
+  RATE_LIMIT_USER_MESSAGE,
+} from "@/lib/llm/rateLimit";
+
 const GROQ_API_KEY = process.env.GROQ_API_KEY ?? "";
 const DEFAULT_MODEL = process.env.GROQ_MODEL ?? "llama-3.1-8b-instant";
 const GROQ_BASE_URL = "https://api.groq.com/openai/v1";
@@ -33,17 +38,6 @@ function requireApiKey(): string {
     );
   }
   return GROQ_API_KEY;
-}
-
-function isRateLimitError(status: number, message: string): boolean {
-  if (status === 429) return true;
-  const lower = message.toLowerCase();
-  return (
-    lower.includes("rate limit") ||
-    lower.includes("too many requests") ||
-    lower.includes("tokens per minute") ||
-    lower.includes("requests per minute")
-  );
 }
 
 function rateLimitRetryMs(attempt: number, retryAfterHeader: string | null): number {
@@ -114,15 +108,13 @@ async function groqFetch(
     }
 
     if (isRateLimitError(res.status, message)) {
-      throw new Error(
-        "Groq rate limit reached (free tier: 30 req/min, 6K tokens/min). Wait 60 seconds and try again, or set GROQ_MIN_DELAY_MS=4000 in .env.local."
-      );
+      throw new Error(RATE_LIMIT_USER_MESSAGE);
     }
 
     throw new Error(`Groq request failed (${res.status}): ${message}`);
   }
 
-  throw new Error("Groq request failed after retries");
+  throw new Error("Something went wrong during analysis. Please try again.");
 }
 
 export async function groqChat(

@@ -1,3 +1,4 @@
+import { toUserFacingMessage } from "@/lib/llm/rateLimit";
 import type { AnalysisResult, MatchScore } from "@/types/ai";
 import type { WorkflowStreamEvent } from "@/lib/stream/events";
 
@@ -24,7 +25,7 @@ function parseSseBlock(block: string): { event: string; data: string } | null {
 function dispatchEvent(event: string, payload: unknown, callbacks: StreamCallbacks): void {
   if (event === "error") {
     const { message } = payload as { message: string };
-    throw new Error(message);
+    throw new Error(toUserFacingMessage(message, "Analysis failed"));
   }
   if (event === "step") {
     const { step, label } = payload as { step: string; label: string };
@@ -53,7 +54,7 @@ export async function streamAnalysis(
 
   if (!res.ok) {
     const data = (await res.json()) as { error?: string };
-    throw new Error(data.error ?? "Analysis failed");
+    throw new Error(toUserFacingMessage(data.error, "Analysis failed"));
   }
 
   if (!res.body) {
